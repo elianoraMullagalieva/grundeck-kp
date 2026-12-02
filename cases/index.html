@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRÜNDECK · Объекты</title>
+<link rel="stylesheet" href="../style/fontface.css">
+<style>
+:root{
+  --list:#ffffff; --moloko:#f5f4f2; --kamen:#e6e4e0; --seryy:#8a8781; --chernila:#151514;
+  --line:rgba(21,21,20,.1); --r:3px;
+  --pad:clamp(1rem,4vw,5rem);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--list);color:var(--chernila);font-family:"Medeo Sans",system-ui,sans-serif;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:2400px;margin:0 auto;padding:0 var(--pad)}
+.muted{color:var(--seryy)}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.top img{height:30px;width:auto;filter:brightness(0)}
+.top nav{display:flex;gap:28px;font-size:.9375rem}
+.top nav a{color:var(--seryy);transition:color .2s}
+.top nav a:hover,.top nav a.on{color:var(--chernila)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-size:.9375rem;white-space:nowrap;transition:transform .2s var(--ease),background .2s}
+.btn.dark{background:var(--chernila);color:var(--list)}
+.btn.ghost{border:1px solid rgba(21,21,20,.18)}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark:hover{background:#000}
+@media(max-width:860px){.top nav{display:none}.top .btn{height:40px;padding:0 16px}}
+
+/* общий блок */
+.hero{padding:clamp(3rem,8vw,7.5rem) 0 clamp(2rem,4vw,3.5rem)}
+.eyebrow{font-size:.875rem;color:var(--seryy);margin-bottom:20px}
+.h2{font-size:clamp(2.25rem,5vw,4rem);line-height:1.05}
+.h2 span{display:block;color:var(--seryy)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.hero-row p{max-width:26rem;color:var(--seryy);font-size:.9375rem}
+
+.filter{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid var(--line);margin-bottom:clamp(1.5rem,3vw,2.5rem);flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 14px;border-radius:999px;border:1px solid var(--line);font-size:.8125rem;transition:background .2s,color .2s,border-color .2s}
+.chip i{width:18px;height:18px;border-radius:50%;background-size:cover;background-position:center}
+.chip.on{background:var(--chernila);color:var(--list);border-color:var(--chernila)}
+.chip:not(.on):hover{border-color:rgba(21,21,20,.35)}
+.count{font-size:.875rem;color:var(--seryy)}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,3vw,3rem) 16px;padding-bottom:clamp(4rem,8vw,7.5rem)}
+.card{grid-column:span var(--s,4);display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(16px);animation:rise .6s var(--ease) forwards}
+.card.hide{display:none}
+.grid.filtered .card{grid-column:span 4}
+@keyframes rise{to{opacity:1;transform:none}}
+.ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--kamen);height:var(--h,clamp(18rem,27vw,30rem))}
+.grid.filtered .ph{height:clamp(16rem,22vw,24rem)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:.8125rem;color:#fff;background:rgba(0,0,0,.32);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18)}
+.tag.l{left:14px}.tag.r{right:14px}
+.card-b{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card h3{font-size:clamp(1.25rem,1.8vw,1.75rem);line-height:1.15}
+.card .place{font-size:.875rem;color:var(--seryy);margin-top:4px}
+.arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,color .25s,transform .25s var(--ease)}
+.card:hover .arrow{background:var(--chernila);color:var(--list);transform:rotate(-45deg)}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 8px;border-radius:999px;border:1px solid var(--line);font-size:.8125rem}
+.pill.np{padding:0 12px}
+.pill i{width:16px;height:16px;border-radius:50%;background-size:cover}
+@media(max-width:1100px){.card,.grid.filtered .card{grid-column:span 6}.card.big{grid-column:span 12}}
+@media(max-width:640px){.card,.card.big,.grid.filtered .card{grid-column:span 12}.ph,.grid.filtered .ph{height:auto;aspect-ratio:4/3}}
+
+.cta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(1.25rem,3vw,2.5rem);background:var(--moloko);border-radius:var(--r);padding:clamp(1rem,2vw,1.5rem);margin-bottom:clamp(4rem,8vw,7.5rem)}
+.cta .face{width:clamp(7rem,11vw,10rem);aspect-ratio:4/5;border-radius:var(--r);background:var(--kamen);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--seryy);font-size:.75rem;text-align:center;padding:10px;line-height:1.3}
+.cta .face svg{width:22px;height:22px;opacity:.6}
+.cta .sign{margin-top:14px;font-size:.875rem;color:var(--seryy)}
+.cta .sign b{font-weight:500;color:var(--chernila)}
+@media(max-width:860px){.cta{grid-template-columns:auto 1fr}.cta .btns{grid-column:1/-1}}
+.cta h3{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1}
+.cta h3 span{display:block;color:var(--seryy)}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* страница кейса */
+.view{display:none}.view.on{display:block;animation:fade .45s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.crumbs{display:flex;gap:10px;font-size:.875rem;color:var(--seryy);padding:clamp(1.5rem,3vw,2.5rem) 0 20px}
+.crumbs a:hover{color:var(--chernila)}
+.case-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(1.5rem,3vw,2.5rem)}
+.case-head h1{font-size:clamp(2.5rem,6vw,6rem);line-height:1;max-width:14ch}
+.case-hero{border-radius:var(--r);overflow:hidden;background:var(--kamen);cursor:zoom-in}
+.case-hero img{width:100%;max-height:86vh;object-fit:cover}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,6rem);padding:clamp(3rem,7vw,7.5rem) 0}
+.about h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1;margin:12px 0 24px}
+.about p{color:var(--seryy);max-width:34rem}
+.about .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.facts{list-style:none;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:11rem 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.facts b{font-weight:400;font-size:.75rem;letter-spacing:.06em;color:var(--seryy);padding-top:3px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.facts li{grid-template-columns:8.5rem 1fr}}
+
+.gal-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
+.gal-h h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1}
+.gal{columns:3 320px;column-gap:16px}
+.gal button{display:block;width:100%;margin-bottom:16px;border-radius:var(--r);overflow:hidden;background:var(--kamen);break-inside:avoid;cursor:zoom-in}
+.gal img{width:100%;transition:transform .9s var(--ease)}
+.gal button:hover img{transform:scale(1.03)}
+.gal-empty{background:var(--moloko);border-radius:var(--r);padding:48px 24px;text-align:center;color:var(--seryy);font-size:.9375rem}
+
+.quote{background:var(--moloko);border-radius:var(--r);padding:clamp(2rem,5vw,4rem);margin:clamp(3rem,7vw,7.5rem) 0;display:grid;grid-template-columns:auto 1fr;gap:24px}
+.quote .q{font-size:4rem;line-height:.8;color:var(--seryy)}
+.quote p{font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.3;max-width:44rem}
+.quote .who{margin-top:24px;font-size:.9375rem}
+.quote .who span{display:block;color:var(--seryy);font-size:.875rem}
+
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding:32px 0 clamp(4rem,8vw,7.5rem)}
+.next .l{display:flex;gap:10px;flex-wrap:wrap}
+.next-card{display:flex;align-items:center;gap:20px}
+.next-card small{display:block;color:var(--seryy);font-size:.875rem}
+.next-card b{font-weight:500;font-size:1.25rem}
+.next-card img{width:120px;height:90px;object-fit:cover;border-radius:var(--r)}
+.next-card:hover .arrow{background:var(--chernila);color:var(--list)}
+
+/* лайтбокс */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex;animation:fade .3s}
+.lb img{max-width:92vw;max-height:84vh;border-radius:var(--r);user-select:none}
+.lb .x,.lb .pv,.lb .nx{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font-size:1.25rem;transition:background .2s}
+.lb .x:hover,.lb .pv:hover,.lb .nx:hover{background:rgba(255,255,255,.2)}
+.lb .x{top:20px;right:20px}
+.lb .pv{left:20px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+.lb .n{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.875rem}
+@media(max-width:640px){.lb .pv,.lb .nx{top:auto;bottom:12px;transform:none}}
+
+footer{background:var(--chernila);color:var(--list);padding:56px 0 32px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer img{height:30px;width:auto;margin-bottom:16px;filter:brightness(0) invert(1)}
+footer p{color:rgba(255,255,255,.55);font-size:.875rem;max-width:22rem}
+footer nav{display:flex;gap:28px;flex-wrap:wrap;font-size:.9375rem;color:rgba(255,255,255,.75)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a href="#/"><img src="logo-dark.png" alt="GRÜNDECK"></a>
+  <nav><a href="#">Каталог</a><a href="#">Дистрибьюторы</a><a href="#">Документы</a><a href="#/" class="on">Объекты</a><a href="#">Контакты</a></nav>
+  <a class="btn dark" href="#">Стать дилером</a>
+</div></header>
+
+<main>
+  <section class="view" id="list">
+    <div class="wrap">
+      <div class="hero">
+        <div class="eyebrow">Объекты</div>
+        <div class="hero-row">
+          <h2 class="h2">Объекты на&nbsp;доске GRÜNDECK<span>проекты 2026&nbsp;года</span></h2>
+          <p>Объекты клиентов на&nbsp;доске GRÜNDECK. В&nbsp;каждом кейсе&nbsp;— фото, площадь, срок монтажа и&nbsp;цвет доски.</p>
+        </div>
+      </div>
+      <div class="filter">
+        <div class="chips" id="chips"></div>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="cta">
+        <div class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Фото Булата<br>портрет, лицо в&nbsp;кадре</div>
+        <div><h3>Хотите такие объекты<span>в&nbsp;своём городе?</span></h3><div class="sign"><b>Булат</b> · ХХ GRÜNDECK</div></div>
+        <div class="btns"><a class="btn ghost" href="#">Получить образцы</a><a class="btn dark" href="#">Стать дилером&nbsp;&nbsp;→</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="case"><div class="wrap" id="caseBody"></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><img src="logo-light.png" alt="GRÜNDECK"><p>Поставщик террасной доски из&nbsp;ДПК второго поколения, склад в&nbsp;Казани, поставки по&nbsp;России.</p></div>
+  <nav><a href="#">Каталог</a><a href="#">Дистрибьюторы</a><a href="#">Документы</a><a href="#/">Объекты</a><a href="#">Контакты</a></nav>
+</div></footer>
+
+<div class="lb" id="lb">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Закрыть">✕</button>
+  <button class="pv" id="lbP" aria-label="Назад">←</button>
+  <button class="nx" id="lbN" aria-label="Вперёд">→</button>
+  <div class="n" id="lbC"></div>
+</div>
+
+<script>
+const SW={'Орех':'img/sw-walnut.jpg','Шоколад':'img/sw-choc.jpg','Графит':'img/sw-graph.jpg','Пепел':'img/sw-ash.jpg'};
+const NOTE='ХХ — что сделали на объекте, задача клиента и что было до монтажа.';
+const CASES=[
+ {n:'01',title:'Терраса с чаном и купелью',place:'Нагорный',client:'Леонид',colors:['Орех'],month:'Ноябрь',days:'5 дней',
+  obj:'Терраса у бани с чаном и купелью, ограждения',
+  text:'Терраса у бани с чаном и купелью. Каркас доварили и добавили недостающие профили, чтобы шаг между ними был допустимым. Чан и купель выставили на места и сделали их окантовку, закладные для ограждений приварили к существующему каркасу. Монтаж — 5 дней. ХХ — площадь и задача клиента.',
+  cover:'dc3c34ac',hero:'11dcf9a1',gal:['04bf8ca6','f60fe9ff','dc3c34ac','0e009e88','deea516c']},
+ {n:'02',title:'Терраса у бассейна',place:'КП «Моё\u00a0Царицыно»',client:'Роман',colors:['Шоколад'],month:'Октябрь',area:'67 м²',
+  head:'Три зоны на одной доске',
+  obj:'По смете: настил у бассейна 36 м², терраса 1-го этажа 16,3 м², терраса 2-го этажа 14,7 м²',
+  text:'По смете: настил 36 м² вокруг бассейна со ступенями, боковой обшивкой и окантовкой по периметру, на 8 винтовых сваях, со смотровым лючком. Терраса первого этажа 16,3 м² со ступенями и терраса второго этажа 14,7 м² на алюминиевых лагах. ХХ — задача клиента и что было до монтажа.',
+  hero:'ebe06db4',gal:['3ed56102','f37059e5','9de0a7c1','71a449e5']},
+ {n:'03',title:'Фасад и потолок',place:'Волжская Гавань',client:'Азат и Лейсан',colors:['Орех'],month:'Октябрь',obj:'Фасад и потолок · ХХ',
+  text:'ХХ — что именно обшили доской, площадь, задача клиента.',
+  hero:'b7aec014',gal:['d6d1fef0']},
+ {n:'04',title:'Терраса',place:'Шигали',client:'Рушана',colors:['Шоколад'],month:'Октябрь',
+  cover:'a555bbf6',hero:'1184c498',gal:['a555bbf6','b2ad4f5c','b9db6f40','d577c68d']},
+ {n:'05',title:'Терраса',place:'Нагорный',client:'Диляра',colors:['Графит'],month:'Сентябрь',
+  hero:'bbe5c101',gal:[]},
+ {n:'06',title:'Терраса',place:'Усады',client:'Раушан и Алсу',colors:['Орех'],month:'Сентябрь',
+  cover:'7fd37ed4',hero:'f347244f',gal:['4f63e479','79fc5f77','7fd37ed4']},
+ {n:'07',title:'Входные группы и терраса',place:'Курманаково',client:'Айрат',colors:['Графит','Пепел'],month:'Август',
+  obj:'Входные группы в дом (передняя и задняя), в баню и в гараж, терраса',
+  text:'Плитка на входных группах потрескалась и отклеилась. Старое основание полностью демонтировали и смонтировали всё заново из доски GRÜNDECK в цветах Графит и Пепел: две входные группы в дом, входные группы в баню и в гараж и террасу. ХХ — площадь, срок, где какой цвет.',
+  hero:'c6839e78',gal:['a5a069d9','17ca6861','05619dd7','85ad5c8e']},
+ {n:'08',title:'Терраса',place:'Большие Кабаны',client:'Рустам',colors:['Шоколад'],month:'Август',
+  cover:'6c251aa8',hero:'41658c53',gal:['2d3e25f6','6c251aa8']},
+ {n:'10',title:'Терраса с навесом и гортензиями',place:'ХХ',client:'ХХ',colors:['Орех'],month:'ХХ',obj:'Терраса с навесом',
+  cover:'3f85fdcc',hero:'74d62825',gal:['3fc5ed79','79890f6b','3f85fdcc']},
+ {n:'11',title:'Настил и шезлонг',place:'ХХ',client:'ХХ',colors:['Орех'],month:'ХХ',obj:'Терраса у дома',
+  hero:'fe48521d',gal:[]},
+ {n:'12',title:'Бассейн и дом',place:'ХХ',client:'ХХ',colors:['Шоколад'],month:'ХХ',obj:'Терраса у бассейна',
+  hero:'399ef816',gal:[]},
+];
+// сетка общего блока: ряды 2 / 3 / 3 / 3. Новые фото — сверху и крупнее; соседние кадры разные (дальний ↔ крупный, с небом ↔ без)
+const LAYOUT=[
+ [['07',7],['06',5]],
+ [['04',4],['12',4],['10',4]],
+ [['08',4],['01',4],['11',4]],
+ [['03',4],['02',4],['05',4]],
+];
+const ROWH=['clamp(20rem,36vw,40rem)','clamp(18rem,27vw,30rem)','clamp(18rem,27vw,30rem)','clamp(18rem,27vw,30rem)'];
+const $=s=>document.querySelector(s);
+const img=h=>`img/${h}.jpg`;
+// неразрывный пробел после коротких слов — без висячих предлогов
+const nb=s=>String(s).replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|—)\s/g,(m,a,b)=>a+b+' ');
+const colorPills=c=>c.colors.map(x=>`<span class="pill"><i style="background-image:url(${SW[x]})"></i>${x}</span>`).join('');
+const photos=c=>[c.hero,...c.gal.filter(h=>h!==c.hero)];
+const titleFull=c=>c.place==='ХХ'?c.title:`${c.title} ${c.place}`;
+
+/* фильтр + сетка */
+let filt='Все';
+function renderList(){
+  const colors=['Все','Орех','Шоколад','Графит','Пепел'];
+  $('#chips').innerHTML=colors.map(c=>`<button class="chip ${c===filt?'on':''}" data-c="${c}">${SW[c]?`<i style="background-image:url(${SW[c]})"></i>`:''}${c}</button>`).join('');
+  const byN=Object.fromEntries(CASES.map(c=>[c.n,c]));
+  let k=0;
+  $('#grid').innerHTML=LAYOUT.map((row,r)=>row.map(([n,span])=>{const c=byN[n];return `
+   <a class="card ${span>6?'big':''}" href="#/case-${c.n}" data-colors="${c.colors.join(',')}" style="--s:${span};--h:${ROWH[r]};animation-delay:${(k++)*50}ms">
+     <div class="ph"><img src="${img(c.cover||c.hero)}" alt="${c.title}" loading="lazy">
+       <span class="tag l">${c.n}</span><span class="tag r">${photos(c).length} фото</span></div>
+     <div class="card-b"><div><h3>${nb(c.title)}</h3><div class="place">${c.place==='ХХ'?'Район ХХ':c.place} · ${c.colors.join(' + ')}</div></div><span class="arrow">→</span></div>
+   </a>`}).join('')).join('');
+  applyFilter();
+}
+function applyFilter(){
+  let n=0;
+  document.querySelectorAll('.card').forEach(el=>{const ok=filt==='Все'||el.dataset.colors.split(',').includes(filt);el.classList.toggle('hide',!ok);if(ok)n++;});
+  const w=n%10===1&&n%100!==11?'объект':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'объекта':'объектов');
+  $('#count').textContent=`${n} ${w}`;
+  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===filt));
+  $('#grid').classList.toggle('filtered',filt!=='Все');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.c;applyFilter();});
+
+/* страница кейса */
+function renderCase(c){
+  const i=CASES.indexOf(c), nx=CASES[(i+1)%CASES.length];
+  const facts=[['ОБЪЕКТ',c.obj||'ХХ'],['ЦВЕТ ДОСКИ',c.colors.join(' + ')],['ПЛОЩАДЬ НАСТИЛА',c.area||'ХХ м²'],['СРОК МОНТАЖА',c.days||'ХХ дней'],['ГДЕ',c.place],['СДАН',c.month],['КЛИЕНТ',c.client]];
+  $('#caseBody').innerHTML=`
+   <div class="crumbs"><a href="#/">Объекты</a><span>/</span><span>${c.n} · ${c.client}</span></div>
+   <div class="case-head"><h1>${nb(titleFull(c))}</h1><div class="meta">${colorPills(c)}<span class="pill np">${c.area||'ХХ м²'}</span><span class="pill np">${c.month}</span></div></div>
+   <button class="case-hero" data-i="0" style="display:block;width:100%"><img src="${img(c.hero)}" alt="${c.title}"></button>
+   <div class="about">
+     <div><div class="eyebrow" style="margin:0">О проекте</div><h2>${nb(c.head||'Заголовок ХХ о проекте')}</h2><p>${nb(c.text||NOTE)}</p>
+       <div class="btns"><a class="btn dark" href="#">Стать дилером&nbsp;&nbsp;→</a><a class="btn ghost" href="#">Получить образцы</a></div></div>
+     <ul class="facts">${facts.map(f=>`<li><b>${f[0]}</b><span>${nb(f[1])}</span></li>`).join('')}</ul>
+   </div>
+   <div class="gal-h"><h2>Как это выглядит на&nbsp;объекте</h2><span class="count">${photos(c).length} фото</span></div>
+   ${photos(c).length>1?`<div class="gal">${photos(c).slice(1).map((h,k)=>`<button data-i="${k+1}"><img src="${img(h)}" alt="" loading="lazy"></button>`).join('')}</div>`:`<div class="gal-empty">Фото объекта ХХ — дополнительные кадры запросим у&nbsp;клиента</div>`}
+   <div class="quote"><div class="q">“</div><div><p>ХХ — отзыв клиента о&nbsp;материале и&nbsp;монтаже: что понравилось, как держится доска, посоветовал&nbsp;бы или&nbsp;нет.</p><div class="who">${c.client}<span>${c.place} · ХХ</span></div></div></div>
+   <div class="next"><div class="l"><a class="btn ghost" href="#/">Все объекты</a><a class="btn dark" href="#">Стать дилером&nbsp;&nbsp;→</a></div>
+     <a class="next-card" href="#/case-${nx.n}"><div><small>Следующий кейс</small><b>${nb(nx.title)}</b></div><img src="${img(nx.hero)}" alt=""><span class="arrow">→</span></a></div>`;
+  cur=photos(c);
+}
+
+/* лайтбокс */
+let cur=[],li=0;
+function openLb(k){li=k;showLb();$('#lb').classList.add('on');document.body.style.overflow='hidden';}
+function showLb(){$('#lbImg').src=img(cur[li]);$('#lbC').textContent=`${li+1} / ${cur.length}`;}
+function closeLb(){$('#lb').classList.remove('on');document.body.style.overflow='';}
+const step=d=>{li=(li+d+cur.length)%cur.length;showLb();};
+$('#caseBody').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openLb(+b.dataset.i);});
+$('#lbX').onclick=closeLb;$('#lbP').onclick=()=>step(-1);$('#lbN').onclick=()=>step(1);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb();});
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+let tx=null;$('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#lb').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1);tx=null;});
+
+/* роутинг по #/ */
+function route(){
+  closeLb();
+  const m=location.hash.match(/case-(\d+)/), c=m&&CASES.find(x=>x.n===m[1]);
+  $('#list').classList.toggle('on',!c); $('#case').classList.toggle('on',!!c);
+  if(c){renderCase(c);document.title=`GRÜNDECK · ${titleFull(c)}`;}
+  else document.title='GRÜNDECK · Объекты';
+  scrollTo({top:0,behavior:'instant'});
+}
+renderList(); addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
