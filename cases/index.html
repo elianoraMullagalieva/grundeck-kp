@@ -106,23 +106,44 @@ p{text-wrap:pretty}
 
 .gal-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
 .gal-h h2{font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.1}
-.gal{columns:3 320px;column-gap:16px}
-.gal button{display:block;width:100%;margin-bottom:16px;border-radius:var(--r);overflow:hidden;background:var(--kamen);break-inside:avoid;cursor:zoom-in}
-.gal img{width:100%;transition:transform .9s var(--ease)}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(12rem,19vw,20rem);gap:16px}
+.gal button{grid-column:span var(--c,6);grid-row:span var(--r2,1);border-radius:var(--r);overflow:hidden;background:var(--kamen);cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media(max-width:640px){.gal{grid-auto-rows:15rem}.gal button{grid-column:span 12;grid-row:span 1}}
 .gal button:hover img{transform:scale(1.03)}
 .gal-empty{background:var(--moloko);border-radius:var(--r);padding:48px 24px;text-align:center;color:var(--seryy);font-size:.9375rem}
 
-.quote{background:var(--moloko);border-radius:var(--r);padding:clamp(2rem,5vw,4rem);margin:clamp(3rem,7vw,7.5rem) 0;display:grid;grid-template-columns:auto 1fr;gap:24px}
-.quote .q{font-size:4rem;line-height:.8;color:var(--seryy)}
-.quote p{font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.3;max-width:44rem}
-.quote .who{margin-top:24px;font-size:.9375rem}
-.quote .who span{display:block;color:var(--seryy);font-size:.875rem}
+.review{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30rem);gap:clamp(2rem,6vw,6rem);align-items:center;background:var(--moloko);border-radius:var(--r);padding:clamp(1.5rem,5vw,4rem);margin:clamp(3rem,7vw,7.5rem) 0}
+.review h2{font-size:clamp(1.5rem,2.6vw,2.5rem);line-height:1.15;max-width:16ch}
+.review .who{display:flex;align-items:center;gap:14px;margin-top:28px}
+.review .who b{display:block;font-weight:500}
+.review .who span{color:var(--seryy);font-size:.875rem}
+.ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--chernila);color:var(--list);display:grid;place-items:center;font-size:1rem}
+.thread{background:var(--list);border-radius:var(--r);padding:20px;box-shadow:0 24px 60px rgba(21,21,20,.07)}
+.th-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.th-top .ava{width:36px;height:36px;font-size:.875rem}
+.th-top b{font-weight:500;font-size:.9375rem}
+.th-top .t{color:var(--seryy);font-size:.875rem;white-space:nowrap}
+.th-top svg{margin-left:auto;width:22px;height:22px}
+.thread p{font-size:.9375rem;line-height:1.45;padding-left:48px}
+.th-pics{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0 12px 48px;scrollbar-width:none}
+.th-pics::-webkit-scrollbar{display:none}
+.th-pics button{flex:none;width:62%;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;cursor:zoom-in;background:var(--kamen)}
+.th-pics.one button{width:100%;aspect-ratio:4/3}
+.th-pics img{width:100%;height:100%;object-fit:cover}
+.th-act{display:flex;gap:22px;padding-left:48px;color:var(--seryy);font-size:.8125rem}
+.th-act span{display:inline-flex;align-items:center;gap:6px}
+.th-act svg{width:18px;height:18px}
+@media(max-width:860px){.review{grid-template-columns:1fr}}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background-size:cover;vertical-align:-1px;margin-right:5px}
 
 .next{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding:32px 0 clamp(4rem,8vw,7.5rem)}
 .next .l{display:flex;gap:10px;flex-wrap:wrap}
 .next-card{display:flex;align-items:center;gap:20px}
 .next-card small{display:block;color:var(--seryy);font-size:.875rem}
-.next-card b{font-weight:500;font-size:1.25rem}
+.next-card b{font-weight:500;font-size:1.25rem;display:block;max-width:20rem}
+.next-card small{margin-top:4px}
 .next-card img{width:120px;height:90px;object-fit:cover;border-radius:var(--r)}
 .next-card:hover .arrow{background:var(--chernila);color:var(--list)}
 
@@ -157,7 +178,6 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap;font-size:.9375rem;color:rgba(25
   <section class="view" id="list">
     <div class="wrap">
       <div class="hero">
-        <div class="eyebrow">Объекты</div>
         <div class="hero-row">
           <h2 class="h2">Объекты на&nbsp;доске GRÜNDECK<span>проекты 2026&nbsp;года</span></h2>
           <p>Объекты клиентов на&nbsp;доске GRÜNDECK. В&nbsp;каждом кейсе&nbsp;— фото, площадь, срок монтажа и&nbsp;цвет доски.</p>
@@ -195,6 +215,19 @@ footer nav{display:flex;gap:28px;flex-wrap:wrap;font-size:.9375rem;color:rgba(25
 <script>
 const SW={'Орех':'img/sw-walnut.jpg','Шоколад':'img/sw-choc.jpg','Графит':'img/sw-graph.jpg','Пепел':'img/sw-ash.jpg'};
 const NOTE='ХХ — что сделали на объекте, задача клиента и что было до монтажа.';
+const COPY={ // h — заголовок «что сделали», v — подпись следующего кейса, t — овальные детали
+ '01':{h:'Доварили каркас и уложили террасу вокруг чана и купели за 5 дней',v:'Уложили террасу вокруг чана',t:['Терраса','Окантовка чана и купели','Ограждения']},
+ '02':{h:'Три зоны на одной доске: у бассейна и на двух этажах',v:'Собрали три зоны у бассейна',t:['Настил у бассейна','Терраса 1-го этажа','Терраса 2-го этажа']},
+ '03':{h:'Обшили фасад и потолок доской в цвете Орех',v:'Обшили фасад и потолок',t:['Фасад','Потолок']},
+ '04':{h:'Уложили террасу под навесом в цвете Шоколад',v:'Уложили террасу под навесом',t:['Терраса','Навес']},
+ '05':{h:'Оформили террасу в цвете Графит',v:'Оформили террасу в Графите',t:['Терраса']},
+ '06':{h:'Собрали крыльцо и террасу в цвете Орех',v:'Собрали крыльцо и террасу',t:['Крыльцо','Терраса']},
+ '07':{h:'Заменили треснувшую плитку на доску в двух цветах',v:'Заменили плитку на доску',t:['Входные группы','Терраса']},
+ '08':{h:'Положили террасу вдоль дома в цвете Шоколад',v:'Положили террасу вдоль дома',t:['Терраса']},
+ '10':{h:'Настелили террасу под навесом среди гортензий',v:'Настелили террасу под навесом',t:['Терраса','Навес']},
+ '11':{h:'Уложили настил у дома под зону отдыха',v:'Уложили настил у дома',t:['Настил']},
+ '12':{h:'Оформили бассейн доской в цвете Шоколад',v:'Оформили бассейн доской',t:['Бассейн']},
+};
 const CASES=[
  {n:'01',title:'Терраса с чаном и купелью',place:'Нагорный',client:'Леонид',colors:['Орех'],month:'Ноябрь',days:'5 дней',
   obj:'Терраса у бани с чаном и купелью, ограждения',
@@ -241,6 +274,16 @@ const img=h=>`img/${h}.jpg`;
 const nb=s=>String(s).replace(/(^|[\s(«])([а-яёА-ЯЁ]{1,2}|—)\s/g,(m,a,b)=>a+b+' ');
 const colorPills=c=>c.colors.map(x=>`<span class="pill"><i style="background-image:url(${SW[x]})"></i>${x}</span>`).join('');
 const photos=c=>[c.hero,...c.gal.filter(h=>h!==c.hero)];
+const when=c=>c.month==='ХХ'?'ХХ':`${c.month} ${c.year||'202Х'}`;
+const dots=c=>c.colors.map(x=>`<i class="dot" style="background-image:url(${SW[x]})"></i>${x}`).join(' + ');
+const placeTxt=c=>c.place==='ХХ'?'Район ХХ':c.place;
+// раскладки галереи по числу фото: [колонки из 12, ряды]
+const GT={1:[[12,2]],2:[[7,2],[5,2]],3:[[7,2],[5,1],[5,1]],4:[[7,2],[5,1],[5,1],[12,2]],5:[[7,2],[5,1],[5,1],[6,2],[6,2]]};
+const IC={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>',
+ rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+ at:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg>'};
 const titleFull=c=>c.place==='ХХ'?c.title:`${c.title} ${c.place}`;
 
 /* фильтр + сетка */
@@ -254,7 +297,7 @@ function renderList(){
    <a class="card ${span>6?'big':''}" href="#/case-${c.n}" data-colors="${c.colors.join(',')}" style="--s:${span};--h:${ROWH[r]};animation-delay:${(k++)*50}ms">
      <div class="ph"><img src="${img(c.cover||c.hero)}" alt="${c.title}" loading="lazy">
        <span class="tag l">${c.n}</span><span class="tag r">${photos(c).length} фото</span></div>
-     <div class="card-b"><div><h3>${nb(c.title)}</h3><div class="place">${c.place==='ХХ'?'Район ХХ':c.place} · ${c.colors.join(' + ')}</div></div><span class="arrow">→</span></div>
+     <div class="card-b"><div><h3>${nb(c.title)}</h3><div class="place">${placeTxt(c)} · ${dots(c)}</div></div><span class="arrow">→</span></div>
    </a>`}).join('')).join('');
   applyFilter();
 }
@@ -270,23 +313,36 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 
 /* страница кейса */
 function renderCase(c){
-  const i=CASES.indexOf(c), nx=CASES[(i+1)%CASES.length];
-  const facts=[['ОБЪЕКТ',c.obj||'ХХ'],['ЦВЕТ ДОСКИ',c.colors.join(' + ')],['ПЛОЩАДЬ НАСТИЛА',c.area||'ХХ м²'],['СРОК МОНТАЖА',c.days||'ХХ дней'],['ГДЕ',c.place],['СДАН',c.month],['КЛИЕНТ',c.client]];
+  const i=CASES.indexOf(c), nx=CASES[(i+1)%CASES.length], cp=COPY[c.n], ncp=COPY[nx.n];
+  const all=photos(c), rest=all.slice(1), tpl=GT[Math.min(rest.length,5)]||[];
+  const facts=[['ОБЪЕКТ',c.obj||'ХХ'],['ЦВЕТ ДОСКИ',c.colors.join(' + ')],['ПЛОЩАДЬ НАСТИЛА',c.area||'ХХ м²'],['СРОК МОНТАЖА',c.days||'ХХ дней'],['ГДЕ',c.place],['СДАН',when(c)],['КЛИЕНТ',c.client]];
+  const pics=(rest.length?rest:[c.hero]).slice(0,3).map(h=>[h,all.indexOf(h)]);
+  const ini=c.client==='ХХ'?'Х':c.client[0];
   $('#caseBody').innerHTML=`
    <div class="crumbs"><a href="#/">Объекты</a><span>/</span><span>${c.n} · ${c.client}</span></div>
-   <div class="case-head"><h1>${nb(titleFull(c))}</h1><div class="meta">${colorPills(c)}<span class="pill np">${c.area||'ХХ м²'}</span><span class="pill np">${c.month}</span></div></div>
+   <div class="case-head"><h1>${nb(titleFull(c))}</h1><div class="meta">${colorPills(c)}<span class="pill np">${c.area||'ХХ м²'}</span><span class="pill np">${when(c)}</span></div></div>
    <button class="case-hero" data-i="0" style="display:block;width:100%"><img src="${img(c.hero)}" alt="${c.title}"></button>
    <div class="about">
-     <div><div class="eyebrow" style="margin:0">О проекте</div><h2>${nb(c.head||'Заголовок ХХ о проекте')}</h2><p>${nb(c.text||NOTE)}</p>
+     <div><div class="tags">${cp.t.map(t=>`<span class="pill np">${t}</span>`).join('')}</div>
+       <h2>${nb(cp.h)}</h2><p>${nb(c.text||NOTE)}</p>
        <div class="btns"><a class="btn dark" href="#">Стать дилером&nbsp;&nbsp;→</a><a class="btn ghost" href="#">Получить образцы</a></div></div>
      <ul class="facts">${facts.map(f=>`<li><b>${f[0]}</b><span>${nb(f[1])}</span></li>`).join('')}</ul>
    </div>
-   <div class="gal-h"><h2>Как это выглядит на&nbsp;объекте</h2><span class="count">${photos(c).length} фото</span></div>
-   ${photos(c).length>1?`<div class="gal">${photos(c).slice(1).map((h,k)=>`<button data-i="${k+1}"><img src="${img(h)}" alt="" loading="lazy"></button>`).join('')}</div>`:`<div class="gal-empty">Фото объекта ХХ — дополнительные кадры запросим у&nbsp;клиента</div>`}
-   <div class="quote"><div class="q">“</div><div><p>ХХ — отзыв клиента о&nbsp;материале и&nbsp;монтаже: что понравилось, как держится доска, посоветовал&nbsp;бы или&nbsp;нет.</p><div class="who">${c.client}<span>${c.place} · ХХ</span></div></div></div>
+   <div class="gal-h"><h2>Посмотрите, как террасная доска выглядит на&nbsp;объекте</h2></div>
+   ${rest.length?`<div class="gal">${rest.slice(0,5).map((h,k)=>`<button data-i="${k+1}" style="--c:${tpl[k][0]};--r2:${tpl[k][1]}"><img src="${img(h)}" alt="${c.title}, фото ${k+2}" loading="lazy"></button>`).join('')}</div>`:`<div class="gal-empty">Фото объекта ХХ — дополнительные кадры запросим у&nbsp;клиента</div>`}
+   <div class="review">
+     <div><h2>«ХХ — главная фраза из&nbsp;отзыва клиента»</h2>
+       <div class="who"><span class="ava">${ini}</span><div><b>${c.client}</b><span>${placeTxt(c)}</span></div></div></div>
+     <div class="thread">
+       <div class="th-top"><span class="ava">${ini}</span><div><b>ник_клиента_хх</b> <span class="t">· ХХ нед.</span></div>${IC.at}</div>
+       <p>ХХ — короткое мнение клиента своими словами: как держится доска после сезона, что понравилось в&nbsp;монтаже.</p>
+       <div class="th-pics ${pics.length===1?'one':''}">${pics.map(([h,k])=>`<button data-i="${k}"><img src="${img(h)}" alt="" loading="lazy"></button>`).join('')}</div>
+       <div class="th-act"><span>${IC.heart}ХХ</span><span>${IC.chat}ХХ</span><span>${IC.rep}</span><span>${IC.send}</span></div>
+     </div>
+   </div>
    <div class="next"><div class="l"><a class="btn ghost" href="#/">Все объекты</a><a class="btn dark" href="#">Стать дилером&nbsp;&nbsp;→</a></div>
-     <a class="next-card" href="#/case-${nx.n}"><div><small>Следующий кейс</small><b>${nb(nx.title)}</b></div><img src="${img(nx.hero)}" alt=""><span class="arrow">→</span></a></div>`;
-  cur=photos(c);
+     <a class="next-card" href="#/case-${nx.n}"><div><b>${nb(ncp.v)}</b><small>${placeTxt(nx)} · ${dots(nx)}</small></div><img src="${img(nx.cover||nx.hero)}" alt=""><span class="arrow">→</span></a></div>`;
+  cur=all;
 }
 
 /* лайтбокс */
