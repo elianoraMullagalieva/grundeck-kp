@@ -232,7 +232,7 @@ const CASES=[
  {n:'01',title:'Терраса с чаном и купелью',place:'Нагорный',client:'Леонид',colors:['Орех'],month:'Ноябрь',days:'5 дней',
   obj:'Терраса у бани с чаном и купелью, ограждения',
   text:'Терраса у бани с чаном и купелью. Каркас доварили и добавили недостающие профили, чтобы шаг между ними был допустимым. Чан и купель выставили на места и сделали их окантовку, закладные для ограждений приварили к существующему каркасу. Монтаж — 5 дней. ХХ — площадь и задача клиента.',
-  cover:'dc3c34ac',hero:'11dcf9a1',gal:['04bf8ca6','f60fe9ff','dc3c34ac','0e009e88','deea516c']},
+  cover:'dc3c34ac',hero:'deea516c',before:'11dcf9a1',gal:['11dcf9a1','04bf8ca6','dc3c34ac','0e009e88','f60fe9ff']},
  {n:'02',title:'Терраса у бассейна',place:'КП «Моё\u00a0Царицыно»',client:'Роман',colors:['Шоколад'],month:'Октябрь',area:'67 м²',
   head:'Три зоны на одной доске',
   obj:'По смете: настил у бассейна 36 м², терраса 1-го этажа 16,3 м², терраса 2-го этажа 14,7 м²',
@@ -278,6 +278,7 @@ const when=c=>c.month==='ХХ'?'ХХ':`${c.month} ${c.year||'202Х'}`;
 const dots=c=>c.colors.map(x=>`<i class="dot" style="background-image:url(${SW[x]})"></i>${x}`).join(' + ');
 const placeTxt=c=>c.place==='ХХ'?'Район ХХ':c.place;
 // раскладки галереи по числу фото: [колонки из 12, ряды]
+const GT_BEFORE=[[5,1],[7,2],[5,1],[6,2],[6,2]];
 const GT={1:[[12,2]],2:[[7,2],[5,2]],3:[[7,2],[5,1],[5,1]],4:[[7,2],[5,1],[5,1],[12,2]],5:[[7,2],[5,1],[5,1],[6,2],[6,2]]};
 const IC={heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>',
@@ -314,9 +315,9 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 /* страница кейса */
 function renderCase(c){
   const i=CASES.indexOf(c), nx=CASES[(i+1)%CASES.length], cp=COPY[c.n], ncp=COPY[nx.n];
-  const all=photos(c), rest=all.slice(1), tpl=GT[Math.min(rest.length,5)]||[];
+  const all=photos(c), rest=all.slice(1), tpl=(c.before&&rest[0]===c.before&&rest.length===5)?GT_BEFORE:(GT[Math.min(rest.length,5)]||[]);
   const facts=[['ОБЪЕКТ',c.obj||'ХХ'],['ЦВЕТ ДОСКИ',c.colors.join(' + ')],['ПЛОЩАДЬ НАСТИЛА',c.area||'ХХ м²'],['СРОК МОНТАЖА',c.days||'ХХ дней'],['ГДЕ',c.place],['СДАН',when(c)],['КЛИЕНТ',c.client]];
-  const pics=(rest.length?rest:[c.hero]).slice(0,3).map(h=>[h,all.indexOf(h)]);
+  const pics=(rest.filter(h=>h!==c.before).length?rest.filter(h=>h!==c.before):[c.hero]).slice(0,3).map(h=>[h,all.indexOf(h)]);
   const ini=c.client==='ХХ'?'Х':c.client[0];
   $('#caseBody').innerHTML=`
    <div class="crumbs"><a href="#/">Объекты</a><span>/</span><span>${c.n} · ${c.client}</span></div>
@@ -329,7 +330,7 @@ function renderCase(c){
      <ul class="facts">${facts.map(f=>`<li><b>${f[0]}</b><span>${nb(f[1])}</span></li>`).join('')}</ul>
    </div>
    <div class="gal-h"><h2>Посмотрите, как террасная доска выглядит на&nbsp;объекте</h2></div>
-   ${rest.length?`<div class="gal">${rest.slice(0,5).map((h,k)=>`<button data-i="${k+1}" style="--c:${tpl[k][0]};--r2:${tpl[k][1]}"><img src="${img(h)}" alt="${c.title}, фото ${k+2}" loading="lazy"></button>`).join('')}</div>`:`<div class="gal-empty">Фото объекта ХХ — дополнительные кадры запросим у&nbsp;клиента</div>`}
+   ${rest.length?`<div class="gal">${rest.slice(0,5).map((h,k)=>`<button data-i="${k+1}" style="--c:${tpl[k][0]};--r2:${tpl[k][1]};position:relative"><img src="${img(h)}" alt="${c.title}, фото ${k+2}" loading="lazy">${h===c.before?'<span class="tag l">С чего начинали</span>':''}</button>`).join('')}</div>`:`<div class="gal-empty">Фото объекта ХХ — дополнительные кадры запросим у&nbsp;клиента</div>`}
    <div class="review">
      <div><h2>«ХХ — главная фраза из&nbsp;отзыва клиента»</h2>
        <div class="who"><span class="ava">${ini}</span><div><b>${c.client}</b><span>${placeTxt(c)}</span></div></div></div>
