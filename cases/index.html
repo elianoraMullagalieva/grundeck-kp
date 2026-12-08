@@ -300,13 +300,20 @@ const CASES=[
   hero:'399ef816',gal:[]},
 ];
 // сетка общего блока: ряды 2 / 3 / 3 / 3. Новые фото — сверху и крупнее; соседние кадры разные (дальний ↔ крупный, с небом ↔ без)
-const LAYOUT=[
+/* 08.12 аудит: слабые кейсы (мало данных или фото) скрыты из сетки, страницы по ссылке открываются. ?all=1 — все кейсы, как было */
+const HIDE=['02','05','10','11','12'];
+const ALL=new URLSearchParams(location.search).get('all')==='1';
+const LAYOUT=ALL?[
  [['07',7],['06',5]],
  [['04',4],['12',4],['10',4]],
  [['08',4],['01',4],['11',4]],
  [['03',4],['02',4],['05',4]],
+]:[
+ [['07',7],['06',5]],
+ [['04',5],['08',7]],
+ [['01',7],['03',5]],
 ];
-const ROWH=['clamp(20rem,36vw,40rem)','clamp(18rem,27vw,30rem)','clamp(18rem,27vw,30rem)','clamp(18rem,27vw,30rem)'];
+const ROWH=ALL?['clamp(20rem,36vw,40rem)','clamp(18rem,27vw,30rem)','clamp(18rem,27vw,30rem)','clamp(18rem,27vw,30rem)']:['clamp(20rem,36vw,40rem)','clamp(20rem,32vw,34rem)','clamp(20rem,32vw,34rem)'];
 const $=s=>document.querySelector(s);
 const img=h=>`img/${h}.jpg`;
 // лёгкие копии: 800 и 1600 px; оригинал — только в лайтбоксе
@@ -362,7 +369,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 
 /* страница кейса */
 function renderCase(c){
-  const i=CASES.indexOf(c), nx=CASES[(i+1)%CASES.length], cp=COPY[c.n], ncp=COPY[nx.n];
+  const VIS=ALL?CASES:CASES.filter(x=>!HIDE.includes(x.n)||x===c), i=VIS.indexOf(c), nx=VIS[(i+1)%VIS.length], cp=COPY[c.n], ncp=COPY[nx.n];
   const all=photos(c), rest=all.slice(1), tpl=(c.before&&rest[0]===c.before&&rest.length===5)?GT_BEFORE:(GT[Math.min(rest.length,5)]||[]);
   const facts=[['ОБЪЕКТ',c.obj||'ХХ'],['ЦВЕТ ДОСКИ',c.colors.join(' + ')],[c.areaL||'ПЛОЩАДЬ НАСТИЛА',c.area||'ХХ м²'],['СРОК МОНТАЖА',c.days||'ХХ дней'],...(c.steps?[['СТУПЕНИ',c.steps]]:[]),['ГДЕ',placeTxt(c)],['СДАН',when(c)]];
   const pics=(rest.filter(h=>h!==c.before).length?rest.filter(h=>h!==c.before):[c.hero]).slice(0,3).map(h=>[h,all.indexOf(h)]);
