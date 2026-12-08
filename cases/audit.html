@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRÜNDECK · Аудит кейсов · 08.12</title>
+<link rel="stylesheet" href="../style/fontface.css">
+<style>
+:root{--list:#fff;--moloko:#f5f4f2;--kamen:#e6e4e0;--seryy:#8a8781;--chernila:#151514;--line:rgba(21,21,20,.1);--yel:#fff3b0;--yel-l:#e8c900;--pad:clamp(1rem,4vw,4rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--list);color:var(--chernila);font-family:"Medeo Sans",system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1600px;margin:0 auto;padding:56px var(--pad) 96px}
+h1{font-weight:500;font-size:clamp(1.75rem,3vw,2.75rem);letter-spacing:-.02em;line-height:1.1}
+h1 span{color:var(--seryy)}
+h2{font-weight:500;font-size:1.375rem;letter-spacing:-.01em;margin:56px 0 16px}
+p.lead{max-width:62ch;color:var(--seryy);margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:13px;color:var(--seryy)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--seryy);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.weak td{background:var(--yel)}
+tr.weak td:first-child{box-shadow:inset 3px 0 0 var(--yel-l)}
+td.n{font-variant-numeric:tabular-nums;color:var(--seryy);width:40px}
+td.t b{font-weight:500;display:block}
+td.t small{color:var(--seryy)}
+.thumbs{display:flex;gap:4px}
+.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:4px;background:var(--kamen)}
+.ok{color:#2f7d4f}.no{color:#b3261e}.mid{color:#9a6b00}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;white-space:nowrap;border:1px solid var(--line);background:#fff}
+.pill.show{background:var(--chernila);color:#fff;border-color:var(--chernila)}
+a{color:inherit}
+a.lnk{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(21,21,20,.3)}
+ul{padding-left:18px}li{margin:6px 0}
+.box{background:var(--moloko);border-radius:12px;padding:24px 28px;max-width:960px}
+@media (max-width:900px){.wrap{padding-top:32px}table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:12px 0}td{border:0;padding:4px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Кейсы GRÜNDECK<br><span>аудит на&nbsp;08.12</span></h1>
+  <p class="lead">Сверили ответы Булата из&nbsp;документа «вопросы по&nbsp;кейсам», папки на&nbsp;Диске, сайт terrasa1.ru, канал и&nbsp;то, что сейчас свёрстано. Жёлтым выделены кейсы, по&nbsp;которым не&nbsp;хватает данных или фото: они убраны из&nbsp;сетки на&nbsp;сайте, но&nbsp;страницы по&nbsp;ссылке открываются.</p>
+  <div class="legend"><span><i style="background:#151514"></i>на сайте</span><span><i style="background:var(--yel);box-shadow:inset 0 0 0 1px var(--yel-l)"></i>скрыт: мало данных или фото</span><span>ХХ — нет ответа клиента</span></div>
+
+  <h2>Все кейсы</h2>
+  <table>
+    <thead><tr><th>№</th><th>Объект</th><th>Фото на сайте</th><th>Площадь</th><th>Срок</th><th>Что сделали</th><th>Чего не хватает</th><th>Figma</th><th>Статус</th></tr></thead>
+    <tbody>
+<tr><td class="n">01</td><td class="t"><b>Терраса с&nbsp;чаном и&nbsp;купелью</b><small>Нагорный · Орех · ноябрь</small></td>
+<td><div class="thumbs"><img src="img/w800/deea516c.jpg"><img src="img/w800/dc3c34ac.jpg"><img src="img/w800/04bf8ca6.jpg"></div><small class="muted">6 фото, часть со&nbsp;стройкой</small></td>
+<td class="ok">34&nbsp;м²</td><td class="ok">5&nbsp;дней</td><td class="ok">есть</td><td>задача клиента, отзыв. Фото прогоняем через нейросеть: пакет Нолима 08.12 в&nbsp;работе</td><td class="ok">Концепт ✓</td><td><a class="pill show" href="./#/case-01">на сайте</a></td></tr>
+
+<tr class="weak"><td class="n">02</td><td class="t"><b>Терраса у&nbsp;бассейна</b><small>КП «Моё Царицыно» · Шоколад · октябрь</small></td>
+<td><div class="thumbs"><img src="img/w800/ebe06db4.jpg"><img src="img/w800/3ed56102.jpg"><img src="img/w800/f37059e5.jpg"></div><small class="muted">бассейн пустой</small></td>
+<td class="mid">67&nbsp;м² по&nbsp;смете, не&nbsp;подтверждено</td><td class="no">ХХ</td><td class="mid">только по&nbsp;смете</td><td><b>Клиент не&nbsp;ответил ни&nbsp;на&nbsp;один вопрос.</b> Нужны: подтвердить 67&nbsp;м², срок, фото бассейна с&nbsp;водой</td><td class="no">нет</td><td><a class="pill" href="./#/case-02">скрыт</a></td></tr>
+
+<tr><td class="n">03</td><td class="t"><b>Потолок со&nbsp;светом и&nbsp;карнизом</b><small>Волжская Гавань · Орех · октябрь</small></td>
+<td><div class="thumbs"><img src="img/w800/e30f9ac6.jpg"><img src="img/w800/8a6e6d46.jpg"><img src="img/w800/5af905e5.jpg"></div><small class="muted">5 фото из&nbsp;новой папки</small></td>
+<td class="ok">около 60&nbsp;м²</td><td class="ok">около месяца</td><td class="ok">есть</td><td>задача клиента, отзыв</td><td class="no">нет в&nbsp;концепте</td><td><a class="pill show" href="./#/case-03">на сайте</a></td></tr>
+
+<tr><td class="n">04</td><td class="t"><b>Терраса</b><small>Шигали · Шоколад · октябрь</small></td>
+<td><div class="thumbs"><img src="img/w800/1184c498.jpg"><img src="img/w800/a555bbf6.jpg"><img src="img/w800/b2ad4f5c.jpg"></div><small class="muted">4 фото, обновлённые</small></td>
+<td class="ok">19&nbsp;м²</td><td class="ok">4&nbsp;дня</td><td class="ok">есть</td><td>задача клиента, отзыв. Грядки на&nbsp;фото не&nbsp;из&nbsp;GRÜNDECK, в&nbsp;кейсе их&nbsp;не&nbsp;показываем</td><td class="ok">Концепт ✓</td><td><a class="pill show" href="./#/case-04">на сайте</a></td></tr>
+
+<tr class="weak"><td class="n">05</td><td class="t"><b>Терраса на&nbsp;втором этаже</b><small>Нагорный, Диляра · Графит · сентябрь</small></td>
+<td><div class="thumbs"><img src="img/w800/bbe5c101.jpg"></div><small class="muted">1 фото, в&nbsp;папке 8</small></td>
+<td class="ok">18&nbsp;м²</td><td class="ok">10&nbsp;дней</td><td class="ok">есть</td><td><b>Данных хватает, не&nbsp;хватает фото.</b> На&nbsp;вопрос про ещё 2–3 кадра ответа нет. Пост от&nbsp;28.08 — другой объект</td><td class="no">нет</td><td><a class="pill" href="./#/case-05">скрыт</a></td></tr>
+
+<tr><td class="n">06</td><td class="t"><b>Входная группа и&nbsp;две террасы</b><small>Усады · Орех · сентябрь</small></td>
+<td><div class="thumbs"><img src="img/w800/f347244f.jpg"><img src="img/w800/4f63e479.jpg"><img src="img/w800/79fc5f77.jpg"></div><small class="muted">4 фото</small></td>
+<td class="ok">24&nbsp;м² + 48&nbsp;м ступеней</td><td class="no">ХХ</td><td class="ok">есть</td><td>срок монтажа, задача клиента, отзыв</td><td class="ok">Концепт ✓</td><td><a class="pill show" href="./#/case-06">на сайте</a></td></tr>
+
+<tr><td class="n">07</td><td class="t"><b>Входные группы и&nbsp;терраса</b><small>Курманаково · Графит + Пепел · август</small></td>
+<td><div class="thumbs"><img src="img/w800/c6839e78.jpg"><img src="img/w800/a5a069d9.jpg"><img src="img/w800/17ca6861.jpg"></div><small class="muted">5 фото</small></td>
+<td class="ok">38&nbsp;м² + 92&nbsp;м ступеней</td><td class="ok">3&nbsp;недели</td><td class="ok">есть</td><td>отзыв. Самый полный кейс. На&nbsp;terrasa1.ru у&nbsp;него стоит POLIVAN, Булат подтвердил GRÜNDECK</td><td class="ok">Концепт ✓</td><td><a class="pill show" href="./#/case-07">на сайте</a></td></tr>
+
+<tr><td class="n">08</td><td class="t"><b>Терраса</b><small>Большие Кабаны · Шоколад · август</small></td>
+<td><div class="thumbs"><img src="img/w800/41658c53.jpg"><img src="img/w800/2d3e25f6.jpg"><img src="img/w800/6c251aa8.jpg"></div><small class="muted">3 фото</small></td>
+<td class="ok">32&nbsp;м²</td><td class="ok">4&nbsp;дня</td><td class="ok">есть</td><td>задача клиента, отзыв. Фото мало, хорошо бы ещё 1–2</td><td class="ok">Концепт ✓</td><td><a class="pill show" href="./#/case-08">на сайте</a></td></tr>
+
+<tr class="weak"><td class="n">09</td><td class="t"><b>Входная группа и&nbsp;терраса с&nbsp;бассейном</b><small>Дом у&nbsp;озера · Графит + Шоколад · в&nbsp;работе</small></td>
+<td><small class="muted">на сайте нет, в&nbsp;папке только стройка</small></td>
+<td class="ok">350&nbsp;м² + 300&nbsp;м ступеней</td><td class="no">не&nbsp;сдан</td><td class="ok">есть: 120 свай, 5 участков, крышка бассейна с&nbsp;приводом 8,2×4,4</td><td><b>Объект не&nbsp;готов.</b> Сдача через месяц, фото — зимой или в&nbsp;следующем году. Самые сильные цифры из&nbsp;всех кейсов</td><td class="mid">только в&nbsp;прототипе</td><td><span class="pill">ждём фото</span></td></tr>
+
+<tr class="weak"><td class="n">10</td><td class="t"><b>Терраса с&nbsp;навесом и&nbsp;гортензиями</b><small>место ХХ · Орех · ХХ</small></td>
+<td><div class="thumbs"><img src="img/w800/74d62825.jpg"><img src="img/w800/3fc5ed79.jpg"><img src="img/w800/79890f6b.jpg"></div><small class="muted">фото из&nbsp;«Фото для баннеров»</small></td>
+<td class="no">ХХ</td><td class="no">ХХ</td><td class="no">ХХ</td><td><b>Ничего не&nbsp;известно:</b> посёлок, месяц, площадь, срок. Красивые фото, но&nbsp;кейса нет</td><td class="ok">Концепт ✓</td><td><a class="pill" href="./#/case-10">скрыт</a></td></tr>
+
+<tr class="weak"><td class="n">11</td><td class="t"><b>Настил и&nbsp;шезлонг</b><small>место ХХ · Орех · ХХ</small></td>
+<td><div class="thumbs"><img src="img/w800/fe48521d.jpg"></div><small class="muted">1 фото</small></td>
+<td class="no">ХХ</td><td class="no">ХХ</td><td class="no">ХХ</td><td><b>Ничего не&nbsp;известно</b> и&nbsp;одно фото</td><td class="ok">Концепт ✓</td><td><a class="pill" href="./#/case-11">скрыт</a></td></tr>
+
+<tr class="weak"><td class="n">12</td><td class="t"><b>Бассейн и&nbsp;дом</b><small>место ХХ · Шоколад · ХХ</small></td>
+<td><div class="thumbs"><img src="img/w800/399ef816.jpg"></div><small class="muted">1 фото</small></td>
+<td class="no">ХХ</td><td class="no">ХХ</td><td class="no">ХХ</td><td><b>Ничего не&nbsp;известно</b> и&nbsp;одно фото</td><td class="ok">Концепт ✓</td><td><a class="pill" href="./#/case-12">скрыт</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Что нашлось при сверке</h2>
+  <div class="box"><ul>
+    <li><b>Все 9 объектов из&nbsp;документа заведены.</b> 8 свёрстаны, 09 «Дом у&nbsp;озера» ждёт готового объекта. Ответы Булата перенесены во&nbsp;все 8 кейсов.</li>
+    <li><b>Во&nbsp;всех кейсах нет задачи клиента и&nbsp;отзыва:</b> на&nbsp;общие вопросы 3 и&nbsp;4 ответа нет, на&nbsp;сайте там стоит ХХ. Это главный пробел, отдельно по&nbsp;кейсам он&nbsp;не&nbsp;выделен.</li>
+    <li><b>На&nbsp;terrasa1.ru GRÜNDECK подписан только у&nbsp;Курманаково</b>, и&nbsp;то как POLIVAN. Кейсы Усады, Шигали и&nbsp;Царицыно на&nbsp;их&nbsp;сайте — другие дома и&nbsp;другая доска.</li>
+    <li><b>Константиновка не&nbsp;заведена кейсом.</b> На&nbsp;их&nbsp;сайте есть «Площадка вокруг бассейна, п.&nbsp;Константиновка» на&nbsp;Gründeck, у&nbsp;нас её&nbsp;фото пошли в&nbsp;«Другие объекты». Можно сделать кейс с&nbsp;их&nbsp;данными: сегодня сайт terrasa1.ru не&nbsp;открылся, перепроверю.</li>
+    <li><b>Булат просит писать регион, а&nbsp;не&nbsp;только Казань:</b> в&nbsp;кейсах стоит «Татарстан», имён клиентов нет.</li>
+    <li><b>Даты</b> нужны для порядка кейсов и&nbsp;подписи «месяц сдачи». Булат подтвердил, что они верные.</li>
+  </ul></div>
+
+  <h2>Что спросить у&nbsp;Булата ещё раз</h2>
+  <div class="box"><ul>
+    <li>Задача клиента и&nbsp;отзыв хотя&nbsp;бы по&nbsp;3 кейсам: 07, 04, 01.</li>
+    <li>02 Царицыно: подтвердить 67&nbsp;м², срок, фото бассейна с&nbsp;водой.</li>
+    <li>05 Диляра: ещё 2–3 фото готовой террасы.</li>
+    <li>06 Усады: срок монтажа.</li>
+    <li>10–12: где эти объекты и&nbsp;что на&nbsp;них сделали. Если не&nbsp;помнит — оставляем их&nbsp;только как фото в&nbsp;галерее.</li>
+  </ul></div>
+</div>
+</body>
+</html>
